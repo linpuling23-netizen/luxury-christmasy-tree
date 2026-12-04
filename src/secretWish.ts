@@ -6,12 +6,12 @@ export const secretWish = {
   heading: 'A WISH, JUST FOR YOU',
   salutation: '给刚好找到这里的你：',
   paragraphs: [
-    '我做了一棵可以被所有人拨动的圣诞树，却只为一个人，在金色的光里留下一点红。',
     '如果你发现了它，那么这一份祝福终于有了自己的收件人。',
-    '希望你这个冬天，能得到许多不必费力追赶的温柔与快乐。圣诞快乐。',
-  ],
+    'Our hearts yearn for you, and our souls are drawn to you.',
+    'Yet our love remains veiled in silence, never once confessed.',],
+  closing: '愿你一切安好。',
   // 把下面的空字符串改成只有她能够认出的短句、昵称或共同记忆。
   // 例如：privateHint: '还记得那颗被我们叫作小星星的糖吗？',
-  privateHint: '',
+  privateHint: '绿山墙🌻',
   signature: '— 藏在那一点红色里',
 };
