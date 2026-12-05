@@ -201,3 +201,107 @@ button:focus-visible { outline: 2px solid #f5db99; outline-offset: 5px; }
   .title-group h1 { font-size:49px; }
   .footer-instruction { font-size:6px; }
 }
+
+/* ── A small ruby-red Christmas secret, unobtrusive until discovered ── */
+.secret-gift-trigger {
+  position:absolute; left:52%; bottom:12.5%; z-index:8; display:block;
+  width:58px; height:62px; transform:translateX(-50%);
+  background:transparent; border:0; padding:0; cursor:pointer;
+  filter:drop-shadow(0 7px 15px rgba(0,0,0,.5));
+  transition: transform .35s, filter .35s;
+}
+.secret-gift-trigger:hover, .secret-gift-trigger:focus-visible {
+  transform:translateX(-50%) translateY(-7px) rotate(-3deg);
+  filter:drop-shadow(0 0 18px rgba(244,158,106,.5));
+}
+.secret-gift-trigger > span:not(.secret-gift-shimmer):not(.secret-gift-bow) { position:absolute; }
+.secret-gift-body {
+  width:45px; height:36px; left:7px; bottom:5px; border:1px solid rgba(241,199,103,.9);
+  background:linear-gradient(115deg,#4b091a,#9a2334 57%,#5c1025);
+  box-shadow:inset 5px 0 15px rgba(5,0,0,.36), 0 0 18px rgba(177,23,45,.14);
+}
+.secret-gift-lid {
+  width:51px; height:13px; left:4px; bottom:39px; z-index:2;
+  border:1px solid #f4d58d; background:linear-gradient(100deg,#5f0c25,#c03943 58%,#691028);
+  transform:rotate(-3deg);
+}
+.secret-gift-ribbon-vertical { height:48px; width:8px; left:25px; bottom:5px; z-index:3;
+  background:linear-gradient(90deg,#a77a31,#ffe7a5 53%,#8e6523); box-shadow:0 0 7px rgba(255,211,116,.32); }
+.secret-gift-ribbon-horizontal { height:7px; width:46px; left:7px; bottom:24px; z-index:3;
+  background:linear-gradient(#ffe6a3,#b78639); }
+.secret-gift-bow { position:absolute; bottom:45px; left:18px; z-index:4; color:#ffe7ae;
+  font-size:26px; text-shadow:0 0 10px rgba(255,230,163,.8); }
+.secret-gift-shimmer { position:absolute; left:52px; top:1px; font-size:12px; color:#ffdeb5;
+  text-shadow:0 0 14px #ffcd84; animation:secretShimmer 2.8s ease-in-out infinite; }
+@keyframes secretShimmer { 0%,100% {opacity:.28;transform:scale(.76)} 50%{opacity:1;transform:scale(1.2)} }
+
+.secret-surprise-overlay { position:fixed; inset:0; z-index:90; display:grid; place-items:center;
+  padding:22px; background:rgba(1,11,9,.82); backdrop-filter:blur(17px); cursor:default;
+  animation:secretFadeIn .5s ease-out both; }
+@keyframes secretFadeIn { from{opacity:0} to{opacity:1} }
+.secret-surprise-sparkle { position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(circle at 28% 25%,rgba(243,189,94,.22),transparent 34%),
+    radial-gradient(circle at 80% 84%,rgba(164,32,47,.23),transparent 35%); }
+.secret-surprise-panel { position:relative; width:min(760px,100%); max-height:min(94dvh,850px);
+  overflow-y:auto; overflow-x:hidden; background:linear-gradient(145deg,#123727,#071b15 75%);
+  border:1px solid rgba(241,202,117,.73); padding:32px;
+  box-shadow:0 40px 120px #000a, inset 0 0 0 7px #09251c, inset 0 0 0 8px rgba(217,177,93,.27);
+  animation:secretReveal .7s cubic-bezier(.2,.8,.22,1) both;
+}
+@keyframes secretReveal { from{opacity:0; transform:translateY(18px) scale(.96)} to{opacity:1; transform:translateY(0) scale(1)} }
+.secret-close { position:absolute; top:18px; right:21px; z-index:3; background:transparent;
+  border:0; color:#f5d79d; font-size:31px; cursor:pointer; padding:2px 9px; line-height:1; }
+.secret-close:hover {color:#fff;}
+.secret-envelope-view { display:flex; flex-direction:column; align-items:center; text-align:center; padding:35px 15px 27px; }
+.secret-envelope-overline { font-size:9px; letter-spacing:.32em; color:#e1c486; line-height:1.8; }
+.secret-envelope-art { width:min(285px,76%); height:175px; margin:35px auto 30px; position:relative;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.38)); }
+.secret-envelope-paper { position:absolute; inset:18px 0 0; border:1px solid #e1c78d;
+  background:linear-gradient(145deg,#ead8af,#beae8b); clip-path:polygon(0 0, 100% 0, 100% 100%,0 100%); }
+.secret-envelope-flap { position:absolute; inset:18px 0 0; z-index:1; background:linear-gradient(150deg,#eadcb7,#c6b18a);
+  border:1px solid #e9d9b1; clip-path:polygon(0 0,50% 68%,100% 0,100% 100%,0 100%); }
+.secret-envelope-seal { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%);
+  z-index:2; width:52px; height:52px; display:grid; place-items:center; border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,#b7424b,#640c26 70%); border:2px solid #d8a86a;
+  color:#ffdc9f; font-size:26px; box-shadow:0 2px 13px #3809129f; }
+.secret-envelope-view h2 {font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(27px,4vw,42px);
+  font-weight:400;color:#f5e5bc;margin:0 0 8px;letter-spacing:.035em;}
+.secret-envelope-view p {font-family:'Noto Serif SC',serif;color:#d5c19f;font-size:12px;line-height:2.1;}
+.secret-primary-button,.secret-secondary-button {cursor:pointer;border:1px solid #c5a568;
+  color:#f3dcb0;background:linear-gradient(110deg,#771d2f,#451424);padding:13px 25px;
+  letter-spacing:.13em; font-family:'Noto Serif SC',serif;font-size:12px;transition:filter .2s,transform .2s; }
+.secret-primary-button {margin-top:22px;}
+.secret-primary-button:hover,.secret-secondary-button:hover {filter:brightness(1.25);transform:translateY(-2px);}
+.secret-primary-button span {margin-left:13px;}
+.secret-surprise-panel-card {width:min(1060px,100%);padding:27px;}
+.secret-card-view {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(245px,.85fr);
+  gap:29px;align-items:center;padding:20px 13px 10px;}
+.secret-card-image {display:block;width:100%;height:auto;max-height:68dvh;object-fit:contain;
+  border:1px solid #9a864e;box-shadow:0 12px 40px #0007;}
+.secret-card-letter {padding:26px 8px 20px 0;}
+.secret-card-letter h2 {font-family:'Noto Serif SC',serif;font-size:21px;font-weight:400;
+  line-height:1.6;color:#ffe8bf;margin:22px 0;}
+.secret-card-letter p {font-family:'Noto Serif SC',serif;color:#e1d4b6;font-size:12px;line-height:2.3;
+  margin:12px 0;letter-spacing:.05em;}
+.secret-card-letter .secret-private-hint {color:#ffd09f;border-left:2px solid #a8373f;padding-left:12px;}
+.secret-signature {color:#d6b574;font-family:'Noto Serif SC',serif;font-size:11px;text-align:right;
+  margin:25px 0 28px;letter-spacing:.06em;}
+.secret-secondary-button {background:transparent;font-size:11px;width:100%;}
+@media (max-width:720px) {
+  .secret-gift-trigger {left:52%;bottom:13%;transform:translateX(-50%) scale(.82);}
+  .secret-gift-trigger:hover,.secret-gift-trigger:focus-visible {transform:translateX(-50%) scale(.85) translateY(-5px);}
+  .secret-surprise-overlay {padding:11px;}
+  .secret-surprise-panel {padding:20px 13px;max-height:94dvh;}
+  .secret-envelope-view {padding:42px 5px 23px;}
+  .secret-envelope-art {height:160px;}
+  .secret-surprise-panel-card {padding:20px 10px;}
+  .secret-card-view {grid-template-columns:1fr;gap:15px;padding:20px 9px 9px;}
+  .secret-card-image {max-height:44dvh;}
+  .secret-card-letter {padding:4px 5px 10px;}
+  .secret-card-letter h2 {font-size:17px;margin:13px 0;}
+  .secret-card-letter p {font-size:11px;line-height:2.0;margin:8px 0;}
+  .secret-close {right:10px;top:9px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .secret-gift-shimmer,.secret-surprise-overlay,.secret-surprise-panel {animation:none;}
+}

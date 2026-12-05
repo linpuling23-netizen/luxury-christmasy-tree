@@ -3,6 +3,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import * as THREE from 'three';
 import { Crown, Diamond, Hand, MoveHorizontal, MousePointer2, RotateCcw, Sparkles } from 'lucide-react';
 import { LuxuryScene } from './components/Scene';
+import { SecretGift } from './components/SecretGift';
 import type { InteractionState, TreeMode } from './lib/types';
 
 const edition = '2026 · THE HOLIDAY COLLECTION';
@@ -148,6 +149,7 @@ export default function App() {
           <div className="canvas-layer">
             <LuxuryScene mode={mode} interaction={interaction} reducedDetail={reducedDetail} />
           </div>
+          <SecretGift visible={mode === 'FORMED'} />
           <div className="tree-caption" data-ui>
             <div className="caption-diamond">✧</div>
             <div><strong>THE GOLDEN EVERGREEN</strong><small>EST. IN A MOMENT OF WONDER</small></div>
